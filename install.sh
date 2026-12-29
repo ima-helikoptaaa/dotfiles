@@ -129,6 +129,9 @@ run uv pip install --python "$NVIM_PY" pynvim jupyter_client debugpy nbformat ca
 
 bold "Neovim plugins (headless lazy sync)"
 run nvim --headless "+Lazy! sync" +qa
+# Lazy runs nvim-treesitter's :TSUpdate build asynchronously and the headless nvim exits
+# before it finishes, leaving parsers older than their queries ("Invalid node type" errors).
+run nvim --headless -c 'lua require("nvim-treesitter").update():wait(600000)' -c 'qa!'
 
 # ── 6. Claude Code ───────────────────────────────────────────────────────
 bold "Claude Code"
