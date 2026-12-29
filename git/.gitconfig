@@ -1,0 +1,31 @@
+[include]
+	# name + email live here (written by install.sh, not tracked in git)
+	path = ~/.gitconfig.local
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rerere]
+	enabled = true
+[merge]
+	conflictstyle = zdiff3
+[diff]
+	algorithm = histogram
+[core]
+	pager = delta
+	excludesfile = ~/.gitignore_global
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = true
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+# Repos under ~/personal/ (dotfiles, nvim-config) commit with the personal email
+[includeIf "gitdir:~/personal/"]
+	path = ~/.gitconfig-personal

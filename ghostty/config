@@ -1,0 +1,52 @@
+# ── Theme ──────────────────────────────────────────────
+theme = Catppuccin Mocha
+# Auto-switch with macOS light/dark mode:
+# theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+
+# ── Font ───────────────────────────────────────────────
+font-family = JetBrainsMono Nerd Font
+font-size = 15
+font-thicken = true
+font-thicken-strength = 50
+font-feature = +calt
+font-feature = +liga
+font-feature = +ss01
+adjust-cell-height = 10%
+
+# ── Cursor ─────────────────────────────────────────────
+# Catppuccin Mauve — stands out nicely
+cursor-style = bar
+cursor-style-blink = false
+cursor-color = #cba6f7
+
+# ── Window ─────────────────────────────────────────────
+background-opacity = 0.95
+background-blur = 20
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+window-save-state = always
+macos-titlebar-style = tabs
+unfocused-split-opacity = 0.85
+
+# ── Behaviour ──────────────────────────────────────────
+mouse-hide-while-typing = true
+macos-option-as-alt = left
+copy-on-select = clipboard
+minimum-contrast = 1.1
+bold-is-bright = true
+confirm-close-surface = false
+quit-after-last-window-closed = true
+
+# ── Scrollback & clipboard ─────────────────────────────
+scrollback-limit = 100000
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+
+# ── Shell integration ──────────────────────────────────
+shell-integration = detect
+shell-integration-features = cursor,sudo,title
+
+# ── Keybinds ───────────────────────────────────────────
+keybind = cmd+shift+r=reload_config
+keybind = cmd+shift+enter=toggle_fullscreen
