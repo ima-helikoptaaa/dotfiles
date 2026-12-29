@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstrap a new Mac: Homebrew, apps, shell, git, Ghostty, languages, Neovim, Docker, Claude Code.
-# Safe to re-run. Existing files are backed up to ~/.dotfiles-backup/<timestamp>/ before being replaced.
+# Safe to re-run. Existing config files at the target paths are replaced by symlinks into this repo.
 #
 #   ./install.sh                 # everything
 #   DRY_RUN=1 ./install.sh       # print what would happen, change nothing
@@ -9,7 +9,6 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 NVIM_REPO="https://github.com/ima-helikoptaaa/nvim-config.git"
 NVIM_DIR="$HOME/personal/nvim-config"
 PERSONAL_EMAIL_DEFAULT="4adityajha@gmail.com"
@@ -20,17 +19,12 @@ info() { printf '    %s\n' "$*"; }
 run()  { if [[ $DRY_RUN == 1 ]]; then printf '    [dry-run] %s\n' "$*"; else "$@"; fi; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-# Symlink $1 (in repo) to $2, backing up whatever real file is already there.
+# Symlink $1 (in repo) to $2, replacing whatever is already there.
 link() {
   local src="$DOTFILES/$1" dst="$2"
   if [[ -L $dst && "$(readlink "$dst")" == "$src" ]]; then info "ok      $dst"; return; fi
   run mkdir -p "$(dirname "$dst")"
-  if [[ -e $dst || -L $dst ]]; then
-    run mkdir -p "$BACKUP"
-    run mv "$dst" "$BACKUP/"
-    info "backup  $dst -> $BACKUP/"
-  fi
-  run ln -s "$src" "$dst"
+  run ln -sfn "$src" "$dst"
   info "linked  $dst -> $src"
 }
 
@@ -106,8 +100,9 @@ fi
 # prettier, eslint_d) and go (gopls, goimports).
 bold "Languages: Node (LTS) + Go via mise, Python via uv"
 run mise use -g node@lts go@latest
+# Node >= 25 no longer ships corepack, so install it from npm first.
+run mise exec -- npm install -g corepack typescript tsx
 run mise exec -- corepack enable            # pnpm / yarn, pinned per project
-run mise exec -- npm install -g typescript tsx
 run uv python install 3.13
 run uv tool install ruff
 
@@ -122,7 +117,7 @@ fi
 if [[ -L $HOME/.config/nvim && "$(readlink "$HOME/.config/nvim")" == "$NVIM_DIR" ]]; then
   info "ok      ~/.config/nvim"
 else
-  if [[ -e $HOME/.config/nvim ]]; then run mkdir -p "$BACKUP"; run mv "$HOME/.config/nvim" "$BACKUP/"; fi
+  [[ -e $HOME/.config/nvim || -L $HOME/.config/nvim ]] && run rm -rf "$HOME/.config/nvim"
   run ln -s "$NVIM_DIR" "$HOME/.config/nvim"
   info "linked  ~/.config/nvim -> $NVIM_DIR"
 fi
@@ -162,5 +157,4 @@ cat <<'EOF'
        then :checkhealth
     5. System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys: Caps Lock -> Escape
 EOF
-[[ -d $BACKUP ]] && echo "    Replaced files were backed up to $BACKUP"
 exit 0

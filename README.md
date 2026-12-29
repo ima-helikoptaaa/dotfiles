@@ -12,8 +12,8 @@ git clone https://github.com/ima-helikoptaaa/dotfiles.git
 cd dotfiles && ./install.sh
 ```
 
-Preview first with `DRY_RUN=1 ./install.sh`. Re-running is safe; any file it replaces is
-moved to `~/.dotfiles-backup/<timestamp>/`.
+Preview first with `DRY_RUN=1 ./install.sh`. Re-running is safe: it skips steps that are already done
+and replaces existing config files with symlinks into this repo.
 
 ## What it does
 
